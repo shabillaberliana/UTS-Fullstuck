@@ -192,3 +192,47 @@ Komponen Fitur<br>
 •	Batal : Tombol untuk membatalkan proses input.<br> 
 Output<br>
 Data siswa baru berhasil tersimpan dan ditampilkan pada halaman Data Siswa.<br>
+
+---
+
+# REVIEW BY :
+* **NAMA** : MUHAMMAD HAFIZ FALAH
+* **NIM**  : 2305101120
+
+## Review Singkat Update Project
+
+### 1. Ringkasan Update & Struktur Proyek
+* **Pembaruan Dokumentasi (`README.md`)**: Sangat baik. Anda telah menambahkan detail fungsionalitas untuk 9 fitur utama (Login, Dashboard, Pengumuman, Tambah Pengumuman, Absensi Siswa, Data Kelas, Tambah Kelas, Data Siswa, Tambah Data Siswa) lengkap dengan deskripsi, alur proses, output yang diharapkan, serta tautan tangkapan layar (*screenshot*).
+* **Arsitektur & Stack**: Proyek menggunakan teknologi modern: **Laravel 12**, **Livewire Volt** (Single-File Component), **Tailwind CSS v4**, **Flux UI**, **Laravel Sanctum** untuk API, dan **Pest** untuk pengujian (*testing*).
+
+### 2. Poin Positif (Kelebihan Proyek)
+* **Dokumentasi Fitur yang Jelas**: Penjelasan di `README.md` mempermudah penguji atau kolaborator lain memahami cara kerja masing-masing modul.
+* **Integrasi REST API**: Adanya `routes/api.php` yang dilindungi **Sanctum Auth** (`/api/login`, `/api/logout`, `/api/students`, `/api/classrooms`) menunjukkan proyek ini siap untuk diintegrasikan dengan aplikasi mobile (*API-Ready*).
+* **Struktur Pengujian Modern**: Penggunaan **Pest** sebagai *testing framework* membuat penulisan pengujian fungsionalitas (seperti pada `ClassroomTest` dan `DashboardTest`) menjadi bersih dan mudah dibaca.
+
+### 3. Saran Peningkatan & Catatan Teknis (Feedback)
+
+#### A. Redundansi Middleware pada `routes/web.php`
+Pada berkas `routes/web.php`, terdapat pendefinisian grup middleware `auth` yang bertumpuk (nested) secara redundan:
+```php
+Route::middleware(['auth'])->group(function () {
+    Route::redirect('settings', 'settings/profile');
+    // ...
+
+    Route::middleware(['auth'])->group(function () { // <-- Redundan, karena sudah berada di dalam grup auth
+        Route::resource('classrooms', ClassroomController::class);
+        Route::resource('students', StudentController::class);
+        // ...
+    });
+});
+```
+* **Saran**: Hapus `Route::middleware(['auth'])->group` bagian dalam dan sejajarkan rute *resource* di bawah grup middleware luar agar kode lebih bersih.
+
+#### B. Tingkatkan Cakupan Pengujian (Test Coverage)
+* Saat ini baru terdapat pengujian untuk `ClassroomTest` dan `DashboardTest` di direktori `tests/Feature`.
+* **Saran**: Tambahkan pengujian (*Feature Test*) menggunakan Pest untuk modul lainnya seperti **Student**, **Attendance**, **Announcement**, serta pengujian untuk **API Endpoints** (misalnya memastikan `/api/login` mengembalikan token yang valid).
+
+#### C. Sinkronisasi API & Fitur Utama
+* Fitur **Absensi** dan **Pengumuman** tersedia lengkap di web UI, namun belum diekspos di `routes/api.php`.
+* **Saran**: Jika proyek ini nantinya terhubung dengan aplikasi mobile (misalnya untuk wali murid melihat pengumuman/absensi), pertimbangkan untuk menambahkan API Resource untuk `Attendance` dan `Announcement`.
+
