@@ -192,3 +192,34 @@ Komponen Fitur<br>
 •	Batal : Tombol untuk membatalkan proses input.<br> 
 Output<br>
 Data siswa baru berhasil tersimpan dan ditampilkan pada halaman Data Siswa.<br>
+
+---
+
+## REVIEW BY :
+NAMA = SALMA NUR RAHMAWATI
+NIM = 2305101006
+
+### **Review Singkat Pembaruan (Update) Proyek**
+
+#### 1. **Ringkasan Update Proyek**
+* **Dokumentasi Lengkap di README.md:** Penambahan deskripsi fitur, alur proses, serta link screenshot untuk performa halaman utama sistem:
+  * **Halaman Login & Dashboard:** Menyajikan metrik ringkasan (Total Siswa, Kelas, Pengumuman).
+  * **Halaman Pengumuman & Tambah Pengumuman:** Input informasi terpusat oleh administrator.
+  * **Halaman Absensi Siswa:** Riwayat absen harian (`hadir`, `sakit`, `izin`, `alpha`) serta pencegahan data duplikat untuk siswa yang sama di tanggal yang sama.
+  * **Data Kelas & Data Siswa:** Pengelolaan data identitas siswa lengkap dengan relasi kelas serta jumlah peserta didik per kelas (`withCount`).
+
+#### 2. **Analisis Struktur Kode & Rekomendasi**
+
+* **Routing (`routes/web.php`):**
+  * Terdapat redundansi penulisan middleware `auth` yang bertumpuk (nested) pada file `routes/web.php`. Grup middleware `auth` bagian dalam bisa disederhanakan/dihapus karena sudah berada di dalam grup `auth` terluar.
+* **REST API (`routes/api.php`):**
+  * Implementasi **Laravel Sanctum** untuk sistem API sudah sangat baik. Terdapat endpoint login token (`/api/login`), registrasi token `/api/user`, `/api/logout`, serta resource API yang terlindungi dengan baik menggunakan token autentikasi.
+* **Controllers & Logic:**
+  * Controller mematuhi RESTful resource controller standard Laravel.
+  * Ada pemeriksaan keunikan NIS siswa pada `StudentController` saat data baru di-input maupun di-update.
+  * Query relasi sudah dioptimalkan (eager loading `with('classroom')`, `withCount('students')`) untuk menghindari isu query *N+1*.
+* **Testing:**
+  * Proyek sudah dikonfigurasi dengan pest testing (`tests/Feature/ClassroomTest.php`, `DashboardTest.php`). Namun, folder `vendor` saat ini belum di-install (`composer install`), sehingga unit testing saat ini melontarkan error autoload sebelum library dependencies terpasang.
+
+#### 3. **Kesimpulan**
+Secara keseluruhan, struktur update proyek ini **sangat rapi dan mengikuti standard Laravel 12 modern** (menggunakan Livewire Volt, Sanctum API, dan Pest).
