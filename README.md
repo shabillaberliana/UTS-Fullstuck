@@ -276,3 +276,11 @@ Aplikasi manajemen internal yang dirancang khusus untuk mempermudah para guru da
 
 ---
 *Proyek ini dikembangkan guna memenuhi tugas praktikum dan teori matakuliah Pemrograman Web Fullstack.*
+
+
+## Review
+By : Iqbal Safri Jalla (2505101060L)
+
+#### Review singkat penambahan fitur aplikasi
+- Aksesibilitas : Secara keseluruhan fungsi dan fitur aplikasi sudah lengkap dan user friendly atau mudah digunakan
+- Rekomendasi : Tambahkan fitur Import data murid dari template file Excel supaya ada variasi mass update jadi tidak harus input data manual satu per satu, selanjutnya fitur Export data PDF/Excel untuk pengambilan data murid dalam bentuk dokumen yang siap dicetak.
